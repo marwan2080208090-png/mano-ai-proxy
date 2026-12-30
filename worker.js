@@ -43,7 +43,7 @@ export default {
       if (!rep) return J({ error: 'empty_reply' }, 502);
       return J({ reply: rep }, 200);
     } catch (x) {
-      return J({ error: 'upstream' }, 503);
+      return J({ error: 'upstream', detail: String((x && x.message) || x) }, 503);
     }
   }
 };
