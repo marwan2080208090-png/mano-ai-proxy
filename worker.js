@@ -33,7 +33,7 @@ export default {
     if (n > 1500) return J({ error: 'too_long' }, 413);
 
     try {
-      const out = await e.AI.run('@cf/meta/llama-3.1-8b-instruct', {
+      const out = await e.AI.run('@cf/meta/llama-3.3-70b-instruct-fp8-fast', {
         messages: [{ role: 'system', content: S }].concat(
           m.map(v => ({ role: v.role, content: v.content.slice(0, 700) }))
         ),
